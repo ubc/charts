@@ -139,8 +139,6 @@ spec:
               value: {{ .Values.lti.name | quote }}
             - name: LTI_CLIENT_ID
               value: {{ .Values.lti.clientId | quote }}
-            - name: LTI_DEPLOYMENT_ID
-              value: {{ .Values.lti.deploymentId | quote }}
           volumeMounts:
             - name: cardscanner-app-storage
               mountPath: /app/storage/app

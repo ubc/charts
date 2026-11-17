@@ -174,5 +174,3 @@ lti:
     accessTokenUrl: "https://sso.canvaslms.com/login/oauth2/token"
   name: 'Exam Card Scanner'
   clientId:
-  # for multiple deployment ids, enter as space delimited string
-  deploymentId:
