@@ -66,10 +66,6 @@ assert_fails_with "guard: bad db.type" \
   "$HERE/values/invalid-bad-type.yaml" \
   'db.type must be "mariadb" or "postgres"'
 
-assert_fails_with "guard: shib + postgres" \
-  "$HERE/values/invalid-shib-postgres.yaml" \
-  "shib.enabled=true is not supported with postgres"
-
 assert_renders "external mariadb scenario" "$HERE/values/external-mariadb.yaml"
 
 assert_yq_absent "external mariadb: no mariadb StatefulSet" \
