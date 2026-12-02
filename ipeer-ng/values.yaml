@@ -40,7 +40,7 @@ ipeerStaticFiles:
   appImagePath: /ipeer/staticfiles
   image:
     repository: nginx
-    tag: 1.29-alpine
+    tag: 1.29.8-alpine
     pullPolicy: IfNotPresent
   resources: {} # requests+limit keys, with cpu+memory subkeys
 
