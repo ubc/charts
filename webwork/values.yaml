@@ -210,7 +210,7 @@ logShipping:
   enabled: false
   image:
     repository: cr.fluentbit.io/fluent/fluent-bit
-    tag: "3.2.10"
+    tag: "5.2.1"
     pullPolicy: IfNotPresent
   # Where the on-prem relay ingress lives. The path segment becomes the fluentd
   # tag (must start with "webwork." to match the relay's <match webwork.**>).
