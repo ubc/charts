@@ -59,6 +59,8 @@ canvas:
   url: https://beta.instructure.com
   vault:
     token_secret:
+    # Vault path holding token_secret
+    path:
   timeout:
     connect: 5000 # in ms
     read: 120000 # in ms
