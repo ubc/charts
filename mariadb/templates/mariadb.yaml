@@ -43,6 +43,19 @@ spec:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 
+  {{- if .Values.podAntiAffinity }}
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/instance
+                operator: In
+                values:
+                  - {{ include "mariadb.fullname" . }}
+          topologyKey: kubernetes.io/hostname
+  {{- end }}
+
   {{- if eq .Values.architecture "replication" }}
   replicas: {{ .Values.replicas }}
   replicasAllowEvenNumber: true

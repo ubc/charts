@@ -52,6 +52,14 @@ nodeSelector: {}
 # Maps directly to `MariaDB.spec.tolerations`.
 tolerations: []
 
+# Keep the primary and each replica on different nodes, so one node failure can't take out every copy.
+# Renders `MariaDB.spec.affinity.podAntiAffinity`: a required rule on the pods' `app.kubernetes.io/instance`
+# label over `kubernetes.io/hostname`. That is the rule the operator's `affinity.antiAffinityEnabled` generates,
+# but the operator's webhook won't let that flag change once an affinity block exists, while this one can be
+# turned on and off again.
+# Needs at least `replicas` schedulable nodes. Changing it rolls the pods (replicas first, then a primary switchover).
+podAntiAffinity: false
+
 persistence:
   size: 10Gi
   storageClassName:
@@ -180,7 +188,7 @@ backup:
 #    - --all-databases
 #    - --verbose
   # Retention policy
-  retention: 720h # 30 days
+  retention: 720h  # 30 days
   logLevel: info
   resources:
     requests:
