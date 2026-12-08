@@ -131,3 +131,7 @@ db:
     # replicationUser: replicator
     # replicationPassword:
 
+# Extra environment variables for the app and worker containers, e.g.
+#   - name: IPEER_CLIENT_IP_HEADER
+#     value: X-Real-IP
+extraEnv: []
