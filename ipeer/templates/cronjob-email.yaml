@@ -51,5 +51,8 @@ spec:
             - name: IPEER_DEBUG
               value: "2"
             {{- end }}
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           restartPolicy: Never
 {{- end }}
