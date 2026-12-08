@@ -145,6 +145,9 @@ spec:
           - name: FORCE_SAML_LOGIN
             value: "true"
           {{- end }}
+          {{- with .Values.extraEnv }}
+          {{- toYaml . | nindent 10 }}
+          {{- end }}
           ports:
             - name: fastcgi
               containerPort: 9000
@@ -288,6 +291,9 @@ spec:
           {{- if .Values.ipeer.debug }}
           - name: IPEER_DEBUG
             value: "2"
+          {{- end }}
+          {{- with .Values.extraEnv }}
+          {{- toYaml . | nindent 10 }}
           {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}

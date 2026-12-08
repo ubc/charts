@@ -131,3 +131,13 @@ db:
     # replicationUser: replicator
     # replicationPassword:
 
+# Extra environment variables for every iPeer container (app, worker and
+# the email cronjob). Quote every value: Kubernetes only accepts strings,
+# so a bare number or true/false fails to apply. Don't repeat a variable
+# the chart already sets (e.g. IPEER_DEBUG, IPEER_DB_HOST); set it through
+# its own option instead. e.g.
+#   - name: IPEER_CLIENT_IP_HEADER
+#     value: "X-Real-IP"
+#   - name: IPEER_TRUSTED_PROXIES
+#     value: "10.2.0.0/16"
+extraEnv: []
