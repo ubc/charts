@@ -2350,6 +2350,33 @@ entries:
   hotcrp:
   - apiVersion: v2
     appVersion: sha-b72192d
+    created: "2026-12-08T06:02:01.309080828Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: A Helm chart for Hotcrp
+    digest: 2902e602c1d2aafb30c4d92f3f0eca227ba3690bc593c349586b3f04c83c8f6e
+    keywords:
+    - application
+    - http
+    - php
+    - web
+    - hotcrp
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: hotcrp
+    sources:
+    - https://github.com/ubc/charts/tree/master/hotcrp
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/hotcrp-0.3.15/hotcrp-0.3.15.tgz
+    version: 0.3.15
+  - apiVersion: v2
+    appVersion: sha-b72192d
     created: "2026-10-01T22:23:53.520212783Z"
     dependencies:
     - alias: db
@@ -2956,6 +2983,24 @@ entries:
     - https://github.com/ubc/charts/releases/download/hotcrp-0.1.0/hotcrp-0.1.0.tgz
     version: 0.1.0
   ipeer:
+  - apiVersion: v2
+    appVersion: 3.4.10
+    created: "2026-12-08T06:02:01.608285536Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: iPeer Helm Chart
+    digest: e199db4eae4b2fcaa99f4ea34e0f2bf44d0970743b825c0cf574aa2d32bea58d
+    name: ipeer
+    sources:
+    - https://github.com/ubc/charts/tree/master/ipeer
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/ipeer-0.7.6/ipeer-0.7.6.tgz
+    version: 0.7.6
   - apiVersion: v2
     appVersion: 3.4.10
     created: "2026-10-01T22:23:53.726655035Z"
@@ -6575,6 +6620,35 @@ entries:
     - https://ubc.github.io/charts/mediawiki-0.1.0.tgz
     version: 0.1.0
   moodle:
+  - apiVersion: v2
+    appVersion: 4.5.8
+    created: "2026-12-08T06:02:01.913716733Z"
+    dependencies:
+    - alias: db
+      condition: db.mariadb.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - moodle-database
+      version: '*'
+    description: Moodle is a learning platform designed to provide educators, administrators
+      and learners with a single robust, secure and integrated system to create personalised
+      learning environments
+    digest: 941b2ab7648d24f9d6a7d207cf66d4ed2bc8fa2089499b48ce885261679bb9cf
+    home: http://www.moodle.org/
+    keywords:
+    - moodle
+    - learning
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: moodle
+    sources:
+    - https://github.com/ubc/moodle-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/moodle-0.3.25/moodle-0.3.25.tgz
+    version: 0.3.25
   - apiVersion: v2
     appVersion: 4.5.8
     created: "2026-11-26T21:38:42.090853584Z"
@@ -10770,4 +10844,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T05:39:15.08510215Z"
+generated: "2026-12-08T06:02:01.91435158Z"
