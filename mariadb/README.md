@@ -59,6 +59,7 @@ The following table lists the configurable parameters of the MariaDB chart and t
 | `persistence.ephemeral` | Use ephemeral storage instead of a persistent volume. | `false` |
 | `nodeSelector` | Pin MariaDB pods (primary + replicas) to nodes matching these labels. Maps directly to `MariaDB.spec.nodeSelector`. | `{}` |
 | `tolerations` | Tolerate node taints so MariaDB pods can land on dedicated/tainted node pools. Maps directly to `MariaDB.spec.tolerations`. | `[]` |
+| `podAntiAffinity` | Keep the primary and each replica on different nodes (required anti-affinity on `app.kubernetes.io/instance` over `kubernetes.io/hostname`). Unlike the operator's `affinity.antiAffinityEnabled` (which its webhook won't let change once an affinity block exists), it can be turned on and off again; changing it rolls the pods with a primary switchover. Needs at least `replicas` schedulable nodes. | `false` |
 | `service.type` | Kubernetes Service type for the common service. | `ClusterIP` |
 | `service.annotations` | Annotations for the common service. | `{}` |
 | `primary.containerPorts.mysql` | The port to expose MariaDB on. | `3306` |
