@@ -98,7 +98,7 @@ mediawikiSecretKey: 'REPLACE_ME'
 ##   caliper_api_key               -> caliper.api_key         (optional)
 ##   google_map_api_key            -> googleMap.apiKey        (optional)
 ## The simplesamlphp_* keys are only needed when simplesamlphp.enabled.
-## The DB password is separate: use db.auth.existingSecret/db.auth.userPasswordKey.
+## The DB password is separate: mariadb-operator generates it into <release>-db-password.
 existingSecret: ""
 
 googleAnalytics:
@@ -152,8 +152,8 @@ db:
 
   ## MariaDB authentication. `auth.username` + `auth.database` cause the
   ## subchart to create the database, user, and grant via the mariadb-operator.
-  ## If `auth.password` is omitted, the subchart generates a random one and
-  ## stores it in the `<release>-db-user-password` secret.
+  ## mariadb-operator generates the password into the `<release>-db-password`
+  ## secret.
   ##
   auth:
     database: mediawiki

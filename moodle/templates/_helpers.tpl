@@ -504,10 +504,8 @@ Return the MariaDB Secret Name
         {{- printf "%s.%s.credentials.postgresql.acid.zalan.do"
               .Values.db.postgres.username
               (include "moodle.postgresClusterName" .) -}}
-    {{- else if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.existingSecret -}}
     {{- else -}}
-        {{- printf "%s-user-password" (include "moodle.db.fullname" .) -}}
+        {{- printf "%s-password" (include "moodle.db.fullname" .) -}}
     {{- end -}}
 {{- else if .Values.externalDatabase.enabled -}}
     {{- if .Values.externalDatabase.existingSecret -}}
@@ -524,10 +522,8 @@ Return the MariaDB Secret Key
 {{- define "moodle.databaseSecretKey" -}}
 {{- if .Values.db.enabled }}
     {{- if eq .Values.db.type "postgres" -}}password
-    {{- else if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.userPasswordKey -}}
     {{- else -}}
-        {{- printf "password-%s" (include "moodle.databaseUser" .) -}}
+        {{- print "password" -}}
     {{- end -}}
 {{- else if .Values.externalDatabase.enabled -}}
     db_password
@@ -539,11 +535,7 @@ Return the MariaDB Root Secret Name
 */}}
 {{- define "moodle.databaseRootSecretName" -}}
 {{- if .Values.db.enabled }}
-    {{- if and .Values.db.auth.existingSecret .Values.db.auth.rootPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.existingSecret -}}
-    {{- else -}}
-        {{- printf "%s-root" (include "moodle.db.fullname" .) -}}
-    {{- end -}}
+    {{- printf "%s-root" (include "moodle.db.fullname" .) -}}
 {{- else if .Values.externalDatabase.enabled -}}
     {{- if .Values.externalDatabase.existingSecret -}}
         {{- tpl .Values.externalDatabase.existingSecret $ -}}
@@ -558,11 +550,7 @@ Return the MariaDB Root Secret Key
 */}}
 {{- define "moodle.databaseRootSecretKey" -}}
 {{- if .Values.db.enabled }}
-    {{- if and .Values.db.auth.existingSecret .Values.db.auth.rootPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.rootPasswordKey -}}
-    {{- else -}}
-        {{- printf "password" -}}
-    {{- end -}}
+    {{- printf "password" -}}
 {{- else if .Values.externalDatabase.enabled -}}
     db-root-password
 {{- end -}}
