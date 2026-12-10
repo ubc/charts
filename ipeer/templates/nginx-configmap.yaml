@@ -36,9 +36,13 @@ data:
         }
         {{- end }}
 
-        location ~ \.php$ {
+        # Only the front controller runs as PHP.
+        location ~ \.php(/|$) {
+          return 404;
+        }
+
+        location = /index.php {
           include fastcgi_params;
-          fastcgi_index index.php;
           fastcgi_read_timeout {{ .Values.web_proxy.request_timeout | default "60" }}s;
           fastcgi_send_timeout {{ .Values.web_proxy.request_timeout | default "60" }}s;
           fastcgi_param REQUEST_METHOD $request_method;
