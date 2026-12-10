@@ -23,7 +23,7 @@ ct lint --config .github/ct-lint.yaml --target-branch master --charts mediawiki
 ## Chart Architecture
 
 ### Database dependency is the internal UBC mariadb chart
-`mediawiki` depends on the internal `mariadb` chart at `https://ubc.github.io/charts` (operator-driven, see `../mariadb`), aliased as `db`, gated by `db.enabled`. The subchart provisions a `MariaDB` CR plus `Database`/`User`/`Grant` resources from `db.auth.database` and `db.auth.username`; the operator generates the user password into the secret `<release>-db-user-password` under key `password-<username>`. To target an externally managed database instead, set `db.enabled=false` and configure `externalDatabase.*`.
+`mediawiki` depends on the internal `mariadb` chart at `https://ubc.github.io/charts` (operator-driven, see `../mariadb`), aliased as `db`, gated by `db.enabled`. The subchart provisions a `MariaDB` CR plus `Database`/`User`/`Grant` resources from `db.auth.database` and `db.auth.username`; the operator generates the user password into the secret `<release>-db-password` under key `password`. To target an externally managed database instead, set `db.enabled=false` and configure `externalDatabase.*`.
 
 ### Container env is built once and reused
 `templates/_helpers.tpl` defines `mediawiki.app.spec` — a single block of `image`, `env`, and `volumeMounts` consumed by both the main `Deployment` and the optional `jobrunner` `Deployment`. When adding a new env var or volume, edit the helper, not individual deployments. `mediawiki.app.mounts` plays the same role for `volumes`.
@@ -40,7 +40,7 @@ ct lint --config .github/ct-lint.yaml --target-branch master --charts mediawiki
 ### Secret resolution for the DB password
 DB connection details flow through the `mediawiki.db.*` helpers in `_helpers.tpl`:
 - `mediawiki.db.host` — `<release>-db` (standalone) or `<release>-db-primary` (replication) when `db.enabled`; otherwise `externalDatabase.host`.
-- `mediawiki.db.passwordSecretName` / `mediawiki.db.passwordSecretKey` — when `db.enabled`, point at the operator-generated `<release>-db-user-password`/`password-<username>` (or honour `db.auth.existingSecret`/`db.auth.userPasswordKey`); when external, prefer `externalDatabase.existingSecret`/`existingSecretPasswordKey` and otherwise fall back to a chart-owned secret with key `db_password` populated from `externalDatabase.password`.
+- `mediawiki.db.passwordSecretName` / `mediawiki.db.passwordSecretKey` — when `db.enabled`, point at the operator-generated `<release>-db-password`/`password`; when external, prefer `externalDatabase.existingSecret`/`existingSecretPasswordKey` and otherwise fall back to a chart-owned secret with key `db_password` populated from `externalDatabase.password`.
 
 When changing how DB credentials flow, update the helpers in one place and the templates pick it up.
 

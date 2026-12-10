@@ -83,11 +83,7 @@ and an externally managed database based on `db.enabled`.
 
 {{- define "mediawiki.db.passwordSecretName" -}}
 {{- if .Values.db.enabled -}}
-  {{- if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-    {{- .Values.db.auth.existingSecret -}}
-  {{- else -}}
-    {{- printf "%s-user-password" (include "mediawiki.db.fullname" .) -}}
-  {{- end -}}
+  {{- printf "%s-password" (include "mediawiki.db.fullname" .) -}}
 {{- else if .Values.externalDatabase.existingSecret -}}
   {{- .Values.externalDatabase.existingSecret -}}
 {{- else -}}
@@ -97,11 +93,7 @@ and an externally managed database based on `db.enabled`.
 
 {{- define "mediawiki.db.passwordSecretKey" -}}
 {{- if .Values.db.enabled -}}
-  {{- if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-    {{- .Values.db.auth.userPasswordKey -}}
-  {{- else -}}
-    {{- printf "password-%s" .Values.db.auth.username -}}
-  {{- end -}}
+  {{- print "password" -}}
 {{- else if and .Values.externalDatabase.existingSecret .Values.externalDatabase.existingSecretPasswordKey -}}
   {{- .Values.externalDatabase.existingSecretPasswordKey -}}
 {{- else -}}
