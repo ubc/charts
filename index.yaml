@@ -2985,6 +2985,24 @@ entries:
   ipeer:
   - apiVersion: v2
     appVersion: 3.4.10
+    created: "2026-12-10T16:56:43.322925687Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: iPeer Helm Chart
+    digest: 891033c3510b76c36d64624fd6dba4ae51062cf072408db7736749a9bb7aeaf6
+    name: ipeer
+    sources:
+    - https://github.com/ubc/charts/tree/master/ipeer
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/ipeer-0.7.8/ipeer-0.7.8.tgz
+    version: 0.7.8
+  - apiVersion: v2
+    appVersion: 3.4.10
     created: "2026-12-08T19:34:22.20815037Z"
     dependencies:
     - alias: db
@@ -10862,4 +10880,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T19:34:22.209466163Z"
+generated: "2026-12-10T16:56:43.323671465Z"
