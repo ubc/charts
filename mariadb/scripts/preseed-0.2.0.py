@@ -54,7 +54,7 @@ class PasswordMigration:
 class ClusterMigration:
     name: str
     namespace: str
-    passwords: list[PasswordMigration] = field(default_factory=list)
+    accounts: list[PasswordMigration] = field(default_factory=list)
     actions: list[str] = field(default_factory=list)
 
 
@@ -119,14 +119,14 @@ def database_accepts_password(context: str, namespace: str, primary: str, db_use
     return result.stdout.strip() not in ("", "0")
 
 
-def list_passwords(mariadb: dict, users: list[dict]) -> list[PasswordMigration]:
+def list_accounts(mariadb: dict, users: list[dict]) -> list[PasswordMigration]:
     name: str = mariadb["metadata"]["name"]
     spec: dict = mariadb["spec"]
-    passwords: list[PasswordMigration] = []
+    accounts: list[PasswordMigration] = []
 
     root_ref: dict = spec.get("rootPasswordSecretKeyRef") or {}
 
-    passwords.append(PasswordMigration(
+    accounts.append(PasswordMigration(
         kind="root", db_user="root",
         current_secret=root_ref.get("name", f"{name}-root"), current_key=root_ref.get("key", "password"),
         target_secret=f"{name}-root",
@@ -140,7 +140,7 @@ def list_passwords(mariadb: dict, users: list[dict]) -> list[PasswordMigration]:
             continue
 
         ref: dict = user["spec"].get("passwordSecretKeyRef") or {}
-        passwords.append(PasswordMigration(
+        accounts.append(PasswordMigration(
             kind="user", db_user=user["spec"].get("name", ""),
             current_secret=ref.get("name", ""), current_key=ref.get("key", ""),
             target_secret=f"{name}-password",
@@ -150,62 +150,62 @@ def list_passwords(mariadb: dict, users: list[dict]) -> list[PasswordMigration]:
 
     if replication.get("enabled"):
         repl_ref: dict = (replication.get("replica") or {}).get("replPasswordSecretKeyRef") or {}
-        passwords.append(PasswordMigration(
+        accounts.append(PasswordMigration(
             kind="repl", db_user="repl",
             current_secret=repl_ref.get("name", f"{name}-repl-password"), current_key=repl_ref.get("key", "password"),
             target_secret=f"{name}-repl-password",
         ))
 
-    return passwords
+    return accounts
 
 
 def plan_migration(context: str, mariadb: dict, users: list[dict]) -> ClusterMigration:
     name: str = mariadb["metadata"]["name"]
     namespace: str = mariadb["metadata"]["namespace"]
     primary: str | None = (mariadb.get("status") or {}).get("currentPrimary")
-    migration = ClusterMigration(name=name, namespace=namespace, passwords=list_passwords(mariadb, users))
+    migration = ClusterMigration(name=name, namespace=namespace, accounts=list_accounts(mariadb, users))
     needs_recreate: bool = False
 
-    for password in migration.passwords:
-        moving: bool = (password.current_secret, password.current_key) != (password.target_secret, "password")
+    for account in migration.accounts:
+        moving: bool = (account.current_secret, account.current_key) != (account.target_secret, "password")
 
         if not moving:
-            password.status = "already on operator Secret"
+            account.status = "already on operator Secret"
 
             continue
 
         # A new Secret left from an earlier run is checked like the current one, never trusted
-        target_exists: bool = secret_exists(context, namespace, password.target_secret)
+        target_exists: bool = secret_exists(context, namespace, account.target_secret)
 
         if target_exists:
-            value = read_secret_key(context, namespace, password.target_secret, "password")
+            value = read_secret_key(context, namespace, account.target_secret, "password")
         else:
-            value = read_secret_key(context, namespace, password.current_secret, password.current_key)
+            value = read_secret_key(context, namespace, account.current_secret, account.current_key)
 
         matches = None
 
         if value is not None and primary:
-            matches = database_accepts_password(context, namespace, primary, password.db_user, value)
+            matches = database_accepts_password(context, namespace, primary, account.db_user, value)
 
         if matches is True:
             if target_exists:
-                password.status = f"{password.target_secret} already exists and matches database"
+                account.status = f"{account.target_secret} already exists and matches database"
             else:
-                password.status = f"COPY {password.current_secret}/{password.current_key}"
-                password.value_to_copy = value
+                account.status = f"COPY {account.current_secret}/{account.current_key}"
+                account.value_to_copy = value
 
-            if password.kind == "root":
+            if account.kind == "root":
                 needs_recreate = True
 
-        elif matches is False and password.kind == "repl":
-            password.status = "doesn't match database: operator generates new, recreate resets it"
+        elif matches is False and account.kind == "repl":
+            account.status = "doesn't match database: operator generates new, recreate resets it"
             needs_recreate = True
         elif matches is False:
-            checked: str = f"existing {password.target_secret}" if target_exists else "Secret"
-            password.status = f"MISMATCH: {checked} doesn't match database, investigate"
+            checked: str = f"existing {account.target_secret}" if target_exists else "Secret"
+            account.status = f"MISMATCH: {checked} doesn't match database, investigate"
             migration.actions.append("MISMATCH")
         else:
-            password.status = "CHECK FAILED: Secret unreadable or primary unreachable"
+            account.status = "CHECK FAILED: Secret unreadable or primary unreachable"
             migration.actions.append("CHECK FAILED")
 
     if needs_recreate:
@@ -228,7 +228,13 @@ def create_secret(context: str, namespace: str, name: str, password: str) -> Non
 
     result = kubectl_run(context, namespace, "create", "-f", "-", stdin=json.dumps(manifest))
     
-    print(f"  created {name}" if result.returncode == 0 else f"  FAILED {name}: {result.stderr.strip()}")
+    # kubectl's error output can echo the manifest, so it is never printed
+    if result.returncode == 0:
+        print(f"  created {name}")
+    elif "AlreadyExists" in result.stderr:
+        print(f"  FAILED {name}: already exists")
+    else:
+        print(f"  FAILED {name}: kubectl exited {result.returncode}; re-run the dry run to see its state")
 
 
 def main(args: argparse.Namespace) -> int:
@@ -251,8 +257,8 @@ def main(args: argparse.Namespace) -> int:
     for migration in migrations:
         print(f"\n{migration.namespace}/{migration.name}  {' '.join(migration.actions) or 'no recreate needed'}")
 
-        for password in migration.passwords:
-            print(f"  {password.kind:5} -> {password.target_secret:44} {password.status}")
+        for account in migration.accounts:
+            print(f"  {account.kind:5} -> {account.target_secret:44} {account.status}")
 
     needs_attention: list[str] = [
         m.name for m in migrations if "MISMATCH" in m.actions or "CHECK FAILED" in m.actions
@@ -265,9 +271,9 @@ def main(args: argparse.Namespace) -> int:
         print("\nDry run. Re-run with --apply to create the Secrets marked COPY.")
     else:
         for migration in migrations:
-            for password in migration.passwords:
-                if password.value_to_copy is not None:
-                    create_secret(args.context, migration.namespace, password.target_secret, password.value_to_copy)
+            for account in migration.accounts:
+                if account.value_to_copy is not None:
+                    create_secret(args.context, migration.namespace, account.target_secret, account.value_to_copy)
 
     return 1 if needs_attention else 0
 
