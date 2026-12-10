@@ -17,6 +17,7 @@ spec:
     metadata:
       annotations:
         checksum/nginx-config: {{ include (print $.Template.BasePath "/nginx-configmap.yaml") . | sha256sum }}
+        checksum/phpfpm-config: {{ include (print $.Template.BasePath "/phpfpm-configmap.yaml") . | sha256sum }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -42,11 +43,9 @@ spec:
           configMap:
             name: {{ include "ipeer.fullname" . }}-nginx-config
 
-        {{- if .Values.app.phpfpm.pmMaxChildren }}
         - name: phpfpm-config-volume
           configMap:
             name: {{ include "ipeer.fullname" . }}-phpfpm-config
-        {{- end }}
 
       containers:
         - name: {{ .Chart.Name }}
@@ -149,18 +148,12 @@ spec:
           {{- with .Values.extraEnv }}
           {{- toYaml . | nindent 10 }}
           {{- end }}
-          ports:
-            - name: fastcgi
-              containerPort: 9000
-              protocol: TCP
           volumeMounts:
             - name: shared-files
               mountPath: /shared
-            {{- if .Values.app.phpfpm.pmMaxChildren }}
             - name: phpfpm-config-volume
               mountPath: /usr/local/etc/php-fpm.d/zzz-fpm-override.conf
               subPath: zzz-fpm-override.conf
-            {{- end }}
           # After the container has started, copy the PHP files from this
           # container's local filesystem to the shared volume, which is
           # mounted at /shared.
