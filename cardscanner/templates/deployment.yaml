@@ -51,15 +51,23 @@ spec:
           {{- end }}
           livenessProbe:
             exec:
-              command: ['fcgi-probe', '--document-root=/app/public', 'tcp4://localhost:9000/up']
+              command:
+                - '/bin/bash'
+                - '-c'
+                - 'set -euo pipefail; SCRIPT_NAME=/up SCRIPT_FILENAME=/app/public/index.php DOCUMENT_ROOT=/app/public DOCUMENT_URI=/index.php REQUEST_METHOD=GET REQUEST_URI=/up cgi-fcgi -bind -connect localhost:9000 | grep -vqz ^Status:'
             initialDelaySeconds: 300
             periodSeconds: 300
+            timeoutSeconds: 5 # default 1s seems too short
           readinessProbe:
             exec:
-              command: ['fcgi-probe', '--document-root=/app/public', 'tcp4://localhost:9000/up']
+              command:
+                - '/bin/bash'
+                - '-c'
+                - 'set -euo pipefail; SCRIPT_NAME=/up SCRIPT_FILENAME=/app/public/index.php DOCUMENT_ROOT=/app/public DOCUMENT_URI=/index.php REQUEST_METHOD=GET REQUEST_URI=/up cgi-fcgi -bind -connect localhost:9000 | grep -vqz ^Status:'
             initialDelaySeconds: 30
             periodSeconds: 15
             failureThreshold: 18
+            timeoutSeconds: 5 # default 1s seems too short
           lifecycle:
             postStart:
               exec:
