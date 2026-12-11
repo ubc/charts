@@ -676,6 +676,16 @@ entries:
   cardscanner:
   - apiVersion: v2
     appVersion: 0.0.2
+    created: "2026-12-11T04:17:40.922477122Z"
+    description: Scan student cards during exams to check student identity.
+    digest: 2551cb629877acc1ed44e8e5a0a64d646e7af3d01cd2f6796660f6186cc7ac55
+    name: cardscanner
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/cardscanner-0.1.2/cardscanner-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 0.0.2
     created: "2026-12-10T18:07:02.60046943Z"
     description: Scan student cards during exams to check student identity.
     digest: 78f69ee749ef11bf19543c61e2e56340f56cd01bbc508f988b79e955b1abc016
@@ -10890,4 +10900,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T18:07:02.60206116Z"
+generated: "2026-12-11T04:17:40.923385183Z"
