@@ -9,10 +9,11 @@ spec:
   imagePullPolicy: {{ .Values.image.pullPolicy }}
   imagePullSecrets:
     {{- .Values.image.pullSecrets | default .Values.imagePullSecrets | toYaml | nindent 4 }}
-  {{- if and .Values.auth.existingSecret .Values.auth.rootPasswordKey }}
-  rootPasswordSecretKeyRef:
-    name: {{ .Values.auth.existingSecret }}
-    key: {{ .Values.auth.rootPasswordKey }}
+  {{- if .Values.auth.username }}
+  passwordSecretKeyRef:
+    name: {{ include "mariadb.fullname" . }}-password
+    key: password
+    generate: true
   {{- end }}
   port: {{ .Values.primary.containerPorts.mysql }}
   storage:
@@ -68,9 +69,6 @@ spec:
       podIndex: {{ .Values.primary.podIndex }}
       {{- end }}
     replica:
-      replPasswordSecretKeyRef:
-        name: {{ include "mariadb.fullname" . }}-user-password
-        key: password-repl
       {{- if or .Values.secondary.replica.recovery.enabled .Values.secondary.replica.recovery.reconnectOnAuthError }}
       recovery:
         enabled: {{ .Values.secondary.replica.recovery.enabled }}

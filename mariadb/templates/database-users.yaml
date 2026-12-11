@@ -1,31 +1,8 @@
-{{- range .Values.databases }}
----
-apiVersion: k8s.mariadb.com/v1alpha1
-kind: User
-metadata:
-  name: {{ include "mariadb.fullname" $ }}-{{ .user }}
-spec:
-  name: {{ .user }}
-  mariaDbRef:
-    name: {{ include "mariadb.fullname" $ }}
-  maxUserConnections: {{ .maxUserConnections | default $.Values.auth.maxUserConnections }}
-  passwordSecretKeyRef:
-    name: {{ include "mariadb.fullname" $ }}-user-password
-    key: password-{{ .user }}
----
-apiVersion: k8s.mariadb.com/v1alpha1
-kind: Grant
-metadata:
-  name: {{ .user }}-grant
-spec:
-  mariaDbRef:
-    name: {{ include "mariadb.fullname" $ }}
-  username: {{ .user }}
-  database: {{ .name }}
-  privileges:
-  - "ALL PRIVILEGES"
+{{- with .Values.auth }}
+{{- if or .password .replicationPassword .existingSecret .rootPasswordKey .userPasswordKey .replPasswordKey $.Values.databases }}
+{{- fail "auth.password, auth.replicationPassword, auth.existingSecret, auth.*PasswordKey and databases were removed in 0.2.0: mariadb-operator generates every password" }}
 {{- end }}
-
+{{- end }}
 {{- if and .Values.auth.username .Values.auth.database }}
 ---
 apiVersion: k8s.mariadb.com/v1alpha1
@@ -39,13 +16,8 @@ spec:
     name: {{ include "mariadb.fullname" . }}
   maxUserConnections: {{ .Values.auth.maxUserConnections }}
   passwordSecretKeyRef:
-    {{- if and .Values.auth.existingSecret .Values.auth.userPasswordKey }}
-    name: {{ .Values.auth.existingSecret }}
-    key: {{ .Values.auth.userPasswordKey }}
-    {{- else }}
-    name: {{ include "mariadb.fullname" . }}-user-password
-    key: password-{{ .Values.auth.username }}
-    {{- end }}
+    name: {{ include "mariadb.fullname" . }}-password
+    key: password
 ---
 apiVersion: k8s.mariadb.com/v1alpha1
 kind: Grant
