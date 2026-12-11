@@ -68,7 +68,7 @@ assert_fails_with "guard: bad db.type" \
 
 assert_fails_with "guard: shib removed" \
   "$HERE/values/invalid-shib-enabled.yaml" \
-  "shib support was removed in chart 0.3.25"
+  "shib support was removed in chart 0.3.26"
 
 assert_renders "external mariadb scenario" "$HERE/values/external-mariadb.yaml"
 

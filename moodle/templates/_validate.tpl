@@ -21,6 +21,6 @@ actionable message instead of letting a misconfig boot a broken pod.
 {{- fail "externalDatabase.enabled=true requires db.mariadb.enabled=false (the bundled mariadb subchart must be disabled)" -}}
 {{- end -}}
 {{- if and .Values.shib .Values.shib.enabled -}}
-{{- fail "shib support was removed in chart 0.3.25; set shib.enabled=false and use an image without Shibboleth" -}}
+{{- fail "shib support was removed in chart 0.3.26; set shib.enabled=false and use an image without Shibboleth" -}}
 {{- end -}}
 {{- end -}}
