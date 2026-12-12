@@ -12,3 +12,20 @@ spec:
       {{- include "webwork.selectorLabels" . | nindent 6 }}
       tier: app
 {{- end }}
+{{- $rpdb := .Values.r.pdb | default dict }}
+{{- if and .Values.r.enabled $rpdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "webwork.fullname" . }}-r
+  labels:
+    {{- include "webwork.labels" . | nindent 4 }}
+    tier: r
+spec:
+  maxUnavailable: {{ hasKey $rpdb "maxUnavailable" | ternary $rpdb.maxUnavailable 1 }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "webwork.name" . }}-r
+      app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
