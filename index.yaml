@@ -9911,6 +9911,29 @@ entries:
   webwork:
   - apiVersion: v2
     appVersion: 2.18.0
+    created: "2026-12-13T00:01:46.352837227Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - webwork-database
+      version: '*'
+    - condition: reloader.enabled
+      name: reloader
+      repository: https://stakater.github.io/stakater-charts
+      version: 2.2.14
+    description: A Helm chart to deploy WeBWorK
+    digest: 9a0e7cc9f6c956bc0b58d701893b875c56791a0413c7e61fba28c3704c3e7d78
+    kubeVersion: '>=1.29.0-0'
+    name: webwork
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/webwork-0.3.24/webwork-0.3.24.tgz
+    version: 0.3.24
+  - apiVersion: v2
+    appVersion: 2.18.0
     created: "2026-12-03T18:52:06.967431471Z"
     dependencies:
     - alias: db
@@ -10929,4 +10952,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T16:35:25.251158036Z"
+generated: "2026-12-13T00:01:46.353874516Z"
