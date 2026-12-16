@@ -8856,6 +8856,16 @@ entries:
   operations-hub:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-16T04:34:55.308934277Z"
+    description: operations-hub
+    digest: 0f8e1f05945ce5a00ed314bc8dbde91a38e3553ac8b916914c27258026031e31
+    name: operations-hub
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/operations-hub-0.2.3/operations-hub-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-12-08T05:16:53.072405547Z"
     description: operations-hub
     digest: 9d2fc9011bbc639e65bfe839d7a16aea47fd2fe86a3ced961f3a0802447ff3c3
@@ -10952,4 +10962,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-13T00:01:46.353874516Z"
+generated: "2026-12-16T04:34:55.310453253Z"
