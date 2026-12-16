@@ -5,6 +5,7 @@ metadata:
   name: {{ include "operations-hub.fullname" . }}-notification-cronjob
 spec:
   schedule: {{ .Values.app.cron.notification.schedule | quote }}
+  timeZone: "America/Vancouver"
   jobTemplate:
     spec:
       template:
