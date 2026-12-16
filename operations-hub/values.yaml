@@ -113,6 +113,10 @@ app:
       path: ""
       key: secret_key
     debug: 0 # debug 0 disables flask dev server for gunicorn
+  cron:
+    notification:
+      enabled: false
+      schedule: '0 6 * * *'
   gunicorn:
     workers: 3
     timeout: 60
@@ -122,6 +126,7 @@ app:
     port: 25
     useTls: 1
     useSsl: 0
+    baseUrl: http://chart-example.local
   pvc:
     uploads:
       annotations:

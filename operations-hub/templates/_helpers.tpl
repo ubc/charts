@@ -126,6 +126,9 @@ into individual templates.
   value: {{ .Values.app.smtp.useTls | quote }}
 - name: MAIL_USE_SSL
   value: {{ .Values.app.smtp.useSsl | quote }}
+{{/* note this BASE_URL is with MAIL config cause it's for email security */}}
+- name: BASE_URL
+  value: {{ .Values.app.smtp.baseUrl | quote }}
 {{- end }}
 {{- if .Values.app.saml.enabled }}
 {{- $samlDir := include "operations-hub.saml.mountPath" . }}
