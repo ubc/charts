@@ -1,0 +1,8 @@
+apiVersion: v2
+name: ltic-common
+description: Library chart of template helpers shared by LTIC charts
+type: library
+version: 0.1.0
+home: https://github.com/ubc/charts/tree/master/ltic-common
+sources:
+  - https://github.com/ubc/charts/tree/master/ltic-common
