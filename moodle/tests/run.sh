@@ -207,6 +207,20 @@ assert_yq_absent "mailpit: no mailpit Deployment when disabled" \
   "$HERE/values/internal-mariadb.yaml" \
   'select(.kind == "Deployment" and (.metadata.labels.tier // "") == "mail")'
 
+# === ingress.allowFrom ===
+assert_yq "ingress: allowFrom resolves network names" \
+  "$HERE/values/ingress-allow-from.yaml" \
+  'select(.kind == "Ingress") | .metadata.annotations["nginx.ingress.kubernetes.io/whitelist-source-range"]' \
+  "137.82.124.0/25,128.189.126.160/27,10.0.0.0/8"
+
+assert_fails_with "guard: allowFrom names an unknown network" \
+  "$HERE/values/invalid-allow-from-unknown.yaml" \
+  "network typoVpn is not in .Values.networks"
+
+assert_fails_with "guard: allowFrom and whitelist-source-range annotation both set" \
+  "$HERE/values/invalid-allow-from-and-annotation.yaml" \
+  "not both"
+
 # === cron wrapper ===
 # Run the rendered cron script with sudo+php swapped for a stub. cron_rc is
 # cron.php's exit code, pending_rc is upgrade.php --is-pending's (2 = pending).

@@ -67,6 +67,9 @@ ingress:
     # app.gunicorn.timeout (and the release's proxy-read-timeout) must cover
     # a 150 MB upload over a slow connection.
     nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+  # Sources allowed in: CIDRs, or names from .Values.networks (devops/configuration
+  # networks/networks.yaml), e.g. lticVpn. Empty means anyone.
+  allowFrom: []
   host: chart-example.local
 
 # Uploads are held in memory while they're processed, and redaction uses a
