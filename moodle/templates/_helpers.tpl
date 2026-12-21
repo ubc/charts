@@ -81,14 +81,6 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this 
 {{- end -}}
 {{- end -}}
 
-{{- define "moodle.shibSPSecretName" -}}
-{{- if .Values.shib.sp.existingSecretRef -}}
-    {{- .Values.shib.sp.existingSecretRef -}}
-{{- else -}}
-    {{- printf "%s-shibd" (include "moodle.fullname" .) -}}
-{{- end -}}
-{{- end -}}
-
 {{/*
 Common labels
 */}}
@@ -281,41 +273,6 @@ env:
 - name: MOODLE_DEBUG
   value: "true"
 {{- end }}
-{{- if .Values.shib.enabled }}
-- name: SHIBBOLETH_IDP_DISCOVERY_URL
-  value: {{ .Values.shib.idp.discoveryUrl }}
-- name: SHIBBOLETH_IDP_METADATA_URL
-  value: {{ .Values.shib.idp.metadataUrl }}
-- name: SHIBBOLETH_IDP_ENTITY_ID
-  value: {{ .Values.shib.idp.entityId }}
-- name: SHIBD_ATTRIBUTE_MAP_URL
-  value: {{ .Values.shib.idp.attributeMapUrl }}
-- name: SHIBBOLETH_SP_ENTITY_ID
-  value: {{ .Values.shib.sp.entityId }}
-- name: SHIBD_LISTENER_ACL
-  value: "0.0.0.0/0"
-- name: SHIBD_ODBC_DRIVER
-  value: {{ .Values.shib.odbc.driver }}
-- name: SHIBD_ODBC_LIB
-  value: {{ .Values.shib.odbc.lib }}
-- name: SHIBD_ODBC_SERVER
-  value: {{ include "moodle.databaseHost" .}}
-- name: SHIBD_ODBC_PORT
-  value: {{ include "moodle.databasePort" . | quote }}
-- name: SHIBD_ODBC_DATABASE
-  value: {{ include "moodle.databaseName" .}}
-- name: SHIB_ODBC_USER
-  value: {{ include "moodle.databaseUser" .}}
-- name: SHIB_ODBC_PASSWORD
-  valueFrom:
-    secretKeyRef:
-      name: {{ include "moodle.databaseSecretName" . }}
-      key: {{ include "moodle.databaseSecretKey" . }}
-- name: SHIBD_SERVICE_NAME
-  value: {{ include "moodle.fullname" . }}-shibd
-- name: SHIBD_SERVICE_PORT
-  value: {{ .Values.shib.port | quote }}
-{{- end }}
 - name: PHP_MEMORY_LIMIT
   value: {{ .Values.phpMemoryLimit | quote }}
 - name: PHP_MAX_EXECUTION_TIME
@@ -375,7 +332,7 @@ Also, we can't use a single if because lazy evaluation is not an option
 Return the proper Docker Image Registry Secret Names
 */}}
 {{- define "moodle.imagePullSecrets" -}}
-{{- include "common.images.renderPullSecrets" (dict "images" (list .Values.image .Values.memcached.image .Values.redis.image .Values.shib.image) "context" $) -}}
+{{- include "common.images.renderPullSecrets" (dict "images" (list .Values.image .Values.memcached.image .Values.redis.image) "context" $) -}}
 {{- end }}
 
 {{- define "common.tplvalues.render" -}}

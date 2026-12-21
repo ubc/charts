@@ -1,0 +1,31 @@
+{{- if .Values.app.cron.notification.enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "operations-hub.fullname" . }}-notification-cronjob
+spec:
+  schedule: {{ .Values.app.cron.notification.schedule | quote }}
+  timeZone: "America/Vancouver"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: {{ .Chart.Name }}-notification-cronjob
+            image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+            imagePullPolicy: {{ .Values.image.pullPolicy }}
+            args:
+            - /bin/sh
+            - -c
+            - flask notifications run
+            env:
+              {{- include "operations-hub.podEnv" . | nindent 12 }}
+            volumeMounts:
+              - name: operations-hub-uploads
+                mountPath: /app/instance/uploads
+          restartPolicy: Never
+          volumes:
+            - name: operations-hub-uploads
+              persistentVolumeClaim:
+                claimName: {{ template "operations-hub.fullname" . }}-uploads-pvc
+{{- end }}

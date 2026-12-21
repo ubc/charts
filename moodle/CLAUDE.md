@@ -39,7 +39,7 @@ individual workload files. Volume mounts the workload pods need go through
 the matching **`moodle.app.mounts`** helper.
 
 ### Database wiring is helper-driven
-All workloads (Moodle web, cron, optional `shibd`) read DB connection details
+All workloads (Moodle web, cron) read DB connection details
 through these helpers, which transparently switch between internal `db.*` and
 `externalDatabase.*`:
 
@@ -60,7 +60,6 @@ flags, all in one file:
 | (always) | `<release>-moodle` (Apache + PHP) | hostAlias `status.localhost` is required by the `metrics` apache-exporter sidecar |
 | `memcached.enabled` | `<release>-memcached` (+ optional exporter) | Internal cluster only; turn off to point at an external memcached |
 | `redis.enabled` | `<release>-redis` (+ optional exporter) | Same on/off semantics as memcached |
-| `shib.enabled` | `<release>-shibd` | Reuses the moodle DB for ODBC session store via the same DB helpers |
 
 Persistence is **`ReadWriteMany`** because every replica mounts the same
 `/moodledata` PVC. Don't switch to RWO unless `replicas` is also forced to 1.
