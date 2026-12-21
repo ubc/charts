@@ -4609,6 +4609,16 @@ entries:
   mariadb:
   - apiVersion: v2
     appVersion: "10.6"
+    created: "2026-12-21T19:19:12.568316444Z"
+    description: A Helm chart for MariaDB
+    digest: e27ac628f621ffc2128db3370a8710af1fe0cea5baf9dd78697cad4aa90dbaf6
+    name: mariadb
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/mariadb-0.2.0/mariadb-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: "10.6"
     created: "2026-12-08T05:39:15.084028318Z"
     description: A Helm chart for MariaDB
     digest: a0f7171d3b4a669f71357b8ef7e604bbfbd19f5f7d0affc6d5c0bcadb71b188e
@@ -10972,4 +10982,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T04:56:46.018047617Z"
+generated: "2026-12-21T19:19:12.569102345Z"
