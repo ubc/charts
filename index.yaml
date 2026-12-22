@@ -757,6 +757,34 @@ entries:
   compair:
   - apiVersion: v2
     appVersion: 1.3.7
+    created: "2026-12-22T21:53:30.971735751Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: Pairing peer answers for deeper learning through comparison
+    digest: d3219ea527fb16a521e01e9f1600b5c17e3946d4e18cb567c7b40ba73787106b
+    home: http://ubc.github.io/compair/
+    keywords:
+    - compair
+    - acj
+    - peer learning
+    - education
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    - email: andrew.gardener@ubc.ca
+      name: Andrew Gardener
+    name: compair
+    sources:
+    - http://github.com/ubc/compair
+    urls:
+    - https://github.com/ubc/charts/releases/download/compair-0.11.0/compair-0.11.0.tgz
+    version: 0.11.0
+  - apiVersion: v2
+    appVersion: 1.3.7
     created: "2026-11-18T21:43:30.582943673Z"
     dependencies:
     - alias: db
@@ -2370,6 +2398,33 @@ entries:
   hotcrp:
   - apiVersion: v2
     appVersion: sha-b72192d
+    created: "2026-12-22T21:53:31.190401999Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: A Helm chart for Hotcrp
+    digest: dec9785638fb3b51d52c6d3f3244d252b0e4ab470b750e6ed012a9e74f5cedd7
+    keywords:
+    - application
+    - http
+    - php
+    - web
+    - hotcrp
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: hotcrp
+    sources:
+    - https://github.com/ubc/charts/tree/master/hotcrp
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/hotcrp-0.4.0/hotcrp-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: sha-b72192d
     created: "2026-12-08T06:02:01.309080828Z"
     dependencies:
     - alias: db
@@ -3003,6 +3058,24 @@ entries:
     - https://github.com/ubc/charts/releases/download/hotcrp-0.1.0/hotcrp-0.1.0.tgz
     version: 0.1.0
   ipeer:
+  - apiVersion: v2
+    appVersion: 3.4.10
+    created: "2026-12-22T21:53:31.413595139Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: iPeer Helm Chart
+    digest: 4fd643cb02fdc4d698bd2df334d1c6c202325442aae284c38200e3012e23d5aa
+    name: ipeer
+    sources:
+    - https://github.com/ubc/charts/tree/master/ipeer
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/ipeer-0.8.0/ipeer-0.8.0.tgz
+    version: 0.8.0
   - apiVersion: v2
     appVersion: 3.4.10
     created: "2026-12-10T16:56:43.322925687Z"
@@ -4206,6 +4279,22 @@ entries:
   ltic-access-request:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-22T21:53:31.639976247Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: LTIC Access Request Hub
+    digest: d642753fdf0e05568a627f55e7ba3162342617954adddb5eebf1e835985a389c
+    name: ltic-access-request
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/ltic-access-request-0.3.0/ltic-access-request-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-10-01T22:23:53.92203513Z"
     dependencies:
     - alias: db
@@ -5010,6 +5099,33 @@ entries:
     - https://ubc.github.io/charts/mattermost-0.1.0.tgz
     version: 0.1.0
   mediawiki:
+  - apiVersion: v2
+    appVersion: 1.43.4
+    created: "2026-12-22T21:53:31.854896222Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: Extremely powerful, scalable software and a feature-rich wiki implementation
+      that uses PHP to process and display data stored in a database.
+    digest: 0afe9b021f014f0f4aa9af8ac8825dbed162ecb3b078152cdba73c761e7ede7a
+    home: http://www.mediawiki.org/
+    keywords:
+    - mediawiki
+    - wiki
+    - http
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: mediawiki
+    sources:
+    - https://github.com/ubc/mediawiki-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/mediawiki-0.11.0/mediawiki-0.11.0.tgz
+    version: 0.11.0
   - apiVersion: v2
     appVersion: 1.43.4
     created: "2026-10-03T03:39:13.026746657Z"
@@ -6686,6 +6802,35 @@ entries:
     - https://ubc.github.io/charts/mediawiki-0.1.0.tgz
     version: 0.1.0
   moodle:
+  - apiVersion: v2
+    appVersion: 4.5.8
+    created: "2026-12-22T21:53:32.182171835Z"
+    dependencies:
+    - alias: db
+      condition: db.mariadb.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - moodle-database
+      version: '*'
+    description: Moodle is a learning platform designed to provide educators, administrators
+      and learners with a single robust, secure and integrated system to create personalised
+      learning environments
+    digest: 925870b8c17bd994be8149c807fe34cda4a069f6061a1be441ce2db26442421b
+    home: http://www.moodle.org/
+    keywords:
+    - moodle
+    - learning
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: moodle
+    sources:
+    - https://github.com/ubc/moodle-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/moodle-0.4.0/moodle-0.4.0.tgz
+    version: 0.4.0
   - apiVersion: v2
     appVersion: 4.5.8
     created: "2026-12-11T16:35:25.25009004Z"
@@ -9941,6 +10086,29 @@ entries:
   webwork:
   - apiVersion: v2
     appVersion: 2.18.0
+    created: "2026-12-22T21:53:32.399205043Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - webwork-database
+      version: '*'
+    - condition: reloader.enabled
+      name: reloader
+      repository: https://stakater.github.io/stakater-charts
+      version: 2.2.14
+    description: A Helm chart to deploy WeBWorK
+    digest: 5700845eac1d6c25e96817e7d16e2810410c7028dcf3bba66e654ae94f6016b5
+    kubeVersion: '>=1.29.0-0'
+    name: webwork
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/webwork-0.4.0/webwork-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: 2.18.0
     created: "2026-12-13T00:01:46.352837227Z"
     dependencies:
     - alias: db
@@ -10982,4 +11150,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T19:19:12.569102345Z"
+generated: "2026-12-22T21:53:32.400131984Z"
