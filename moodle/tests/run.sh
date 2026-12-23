@@ -162,6 +162,14 @@ assert_yq "internal postgres: requests.cpu is rendered as string" \
   '. | select((.kind // "") == "postgresql") | .spec.resources.requests.cpu | tag' \
   "!!str"
 
+# The postgres-operator v2 CRD lists the allowed sidecar fields (command, env,
+# image, name, ports, resources). Any other field makes ArgoCD's server-side
+# diff fail, and the whole app stops syncing.
+assert_yq "internal postgres: exporter sidecar only has fields the CRD allows" \
+  "$HERE/values/internal-postgres-exporter.yaml" \
+  '. | select((.kind // "") == "postgresql") | .spec.sidecars[0] | keys | sort | join(",")' \
+  "env,image,name,ports,resources"
+
 assert_yq_absent "internal postgres: no mariadb StatefulSet" \
   "$HERE/values/internal-postgres.yaml" \
   '. | select((.kind // "") == "StatefulSet" and ((.metadata.name // "") | test("mariadb")))'

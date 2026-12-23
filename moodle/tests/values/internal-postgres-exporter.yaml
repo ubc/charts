@@ -1,0 +1,18 @@
+# Internal postgres with the metrics exporter sidecar on.
+db:
+  enabled: true
+  type: postgres
+  mariadb:
+    enabled: false
+  postgres:
+    teamId: ctlt
+    numberOfInstances: 2
+    version: "16"
+    volume:
+      size: 5Gi
+    database: moodle
+    username: moodle
+    exporter:
+      enabled: true
+ingress:
+  enabled: false

@@ -70,7 +70,6 @@ spec:
   sidecars:
     - name: postgres-exporter
       image: {{ printf "%s:%s" .Values.db.postgres.exporter.image.repository .Values.db.postgres.exporter.image.tag | quote }}
-      imagePullPolicy: {{ .Values.db.postgres.exporter.imagePullPolicy | quote }}
       ports:
         - name: metrics
           containerPort: 9187
