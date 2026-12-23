@@ -511,8 +511,8 @@ based on the effective provider. Indent with nindent after inclusion.
 name: {{ .Values.externalSecrets.secretName }}
 key: db_password
 {{- else if eq (include "webwork.db.provider" .) "local" -}}
-name: {{ printf "%s-user-password" (include "call-nested" (list . "db" "mariadb.fullname")) }}
-key: password-{{ .Values.db.auth.username }}
+name: {{ printf "%s-password" (include "call-nested" (list . "db" "mariadb.fullname")) }}
+key: password
 {{- else if eq (include "webwork.db.provider" .) "ack" -}}
 name: {{ printf "%s-ack-db-password" (include "webwork.fullname" .) }}
 key: password

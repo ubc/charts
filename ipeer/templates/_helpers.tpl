@@ -104,11 +104,7 @@ Return the MariaDB Secret Name
 */}}
 {{- define "ipeer.databaseSecretName" -}}
 {{- if .Values.db.enabled }}
-    {{- if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.existingSecret -}}
-    {{- else -}}
-        {{- printf "%s-user-password" (include "ipeer.db.fullname" .) -}}
-    {{- end -}}
+    {{- printf "%s-password" (include "ipeer.db.fullname" .) -}}
 {{- else if .Values.externalDatabase.existingSecret -}}
     {{- tpl .Values.externalDatabase.existingSecret $ -}}
 {{- else -}}
@@ -121,11 +117,7 @@ Return the MariaDB Secret Key
 */}}
 {{- define "ipeer.databaseSecretKey" -}}
 {{- if .Values.db.enabled }}
-    {{- if and .Values.db.auth.existingSecret .Values.db.auth.userPasswordKey -}}
-        {{- printf "%s" .Values.db.auth.userPasswordKey -}}
-    {{- else -}}
-        {{- printf "password-%s" (include "ipeer.databaseUser" .) -}}
-    {{- end -}}
+    {{- print "password" -}}
 {{- else if .Values.externalDatabase.existingSecret -}}
     {{- tpl .Values.externalDatabase.existingSecret $ -}}
 {{- else -}}

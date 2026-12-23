@@ -16,16 +16,9 @@ image:
   pullSecrets: []
 
 auth:
-  # To use existing secret, define existing secret value and keys
-  existingSecret:
-  rootPasswordKey:
-  userPasswordKey:
-  replPasswordKey:
-
+  # mariadb-operator generates the passwords into <fullname>-root, <fullname>-password and <fullname>-repl-password.
   database:
   username:
-  password:
-  replicationPassword:
   maxUserConnections: 50
 
 myCnf: |-

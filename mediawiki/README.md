@@ -64,9 +64,7 @@ The following tables lists the configurable parameters of the MediaWiki chart an
 | `db.enabled`                         | Provision MariaDB via the UBC `mariadb` subchart (operator-managed). Set to `false` to use an externally managed database via `externalDatabase.*`. | `true` |
 | `db.architecture`                    | `standalone` or `replication` (forwarded to the `mariadb` subchart). | `standalone` |
 | `db.auth.database`                   | Database name to create. The subchart emits a `Database` CR for this name. | `mediawiki` |
-| `db.auth.username`                   | Application user to create. The subchart emits matching `User`+`Grant` CRs and stores a generated password in the secret `<release>-db-user-password` under key `password-<username>`. | `wiki` |
-| `db.auth.password`                   | Override the generated password (optional). | _generated_ |
-| `db.auth.existingSecret` / `db.auth.userPasswordKey` | Use an existing secret for the user password instead of the generated one. | _unset_ |
+| `db.auth.username`                   | Application user to create. The subchart emits matching `User`+`Grant` CRs and mariadb-operator generates its password into the secret `<release>-db-password` under key `password`. | `wiki` |
 | `db.persistence.size`                | PVC size for the MariaDB instance. | `10Gi` |
 | `db.persistence.storageClassName`    | Storage class for the MariaDB PVC. | _cluster default_ |
 | `externalDatabase.host`              | Hostname of an externally managed MariaDB. Required when `db.enabled=false`. | `""` |
