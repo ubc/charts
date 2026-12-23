@@ -6817,6 +6817,38 @@ entries:
   moodle:
   - apiVersion: v2
     appVersion: 4.5.8
+    created: "2026-12-23T20:30:15.875760163Z"
+    dependencies:
+    - alias: db
+      condition: db.mariadb.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - moodle-database
+      version: '*'
+    - name: ltic-common
+      repository: https://ubc.github.io/charts
+      version: ~0.1.0
+    description: Moodle is a learning platform designed to provide educators, administrators
+      and learners with a single robust, secure and integrated system to create personalised
+      learning environments
+    digest: 26bb8c5be05f084c8a637745252e2e926bb7a84c0adad0b5dedd8c39add571c7
+    home: http://www.moodle.org/
+    keywords:
+    - moodle
+    - learning
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: moodle
+    sources:
+    - https://github.com/ubc/moodle-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/moodle-0.4.1/moodle-0.4.1.tgz
+    version: 0.4.1
+  - apiVersion: v2
+    appVersion: 4.5.8
     created: "2026-12-22T21:53:32.182171835Z"
     dependencies:
     - alias: db
@@ -9459,6 +9491,20 @@ entries:
   score-hiring-reviews:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-23T20:30:16.249467219Z"
+    dependencies:
+    - name: ltic-common
+      repository: https://ubc.github.io/charts
+      version: ~0.1.0
+    description: SCORE (Selection Committee Online Review Environment)
+    digest: 08040aba2bd88b2871fcdebb349fcb3035064e598a5ab9540050aa522f7173c0
+    name: score-hiring-reviews
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/score-hiring-reviews-0.1.1/score-hiring-reviews-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-11-02T21:00:21.294404823Z"
     description: SCORE (Selection Committee Online Review Environment)
     digest: 714e5c7bff62a5fb33f3aef87d8e9edb5d14a425401f52b9c1cfb02382d57d7a
@@ -11163,4 +11209,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T20:23:55.539078274Z"
+generated: "2026-12-23T20:30:16.250454791Z"
