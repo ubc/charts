@@ -1,4 +1,7 @@
 {{- if .Values.ingress.enabled -}}
+{{- if and .Values.ingress.allowFrom (hasKey (.Values.ingress.annotations | default dict) "nginx.ingress.kubernetes.io/whitelist-source-range") }}
+{{- fail "set ingress.allowFrom or the whitelist-source-range annotation, not both" }}
+{{- end }}
 {{- $serviceName := include "moodle.fullname" . -}}
 {{- $servicePort := .Values.service.externalPort -}}
 apiVersion: networking.k8s.io/v1
@@ -9,6 +12,9 @@ metadata:
   {{- $tls := false }}
   {{- range $key, $value := .Values.ingress.annotations }}
     {{ $key }}: {{ $value | quote }}
+  {{- end }}
+  {{- with .Values.ingress.allowFrom }}
+    nginx.ingress.kubernetes.io/whitelist-source-range: {{ include "ltic-common.networks.sources" (list $ .) | quote }}
   {{- end }}
   labels:
     {{- include "moodle.labels" . | nindent 4 }}
