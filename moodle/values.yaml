@@ -208,7 +208,6 @@ db:
       image:
         repository: quay.io/prometheuscommunity/postgres-exporter
         tag: "v0.19.1"
-      imagePullPolicy: IfNotPresent
       resources:
         requests:
           memory: 64Mi
