@@ -6817,6 +6817,38 @@ entries:
   moodle:
   - apiVersion: v2
     appVersion: 4.5.8
+    created: "2026-12-23T21:26:28.805748903Z"
+    dependencies:
+    - alias: db
+      condition: db.mariadb.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      tags:
+      - moodle-database
+      version: '*'
+    - name: ltic-common
+      repository: https://ubc.github.io/charts
+      version: ~0.1.0
+    description: Moodle is a learning platform designed to provide educators, administrators
+      and learners with a single robust, secure and integrated system to create personalised
+      learning environments
+    digest: ba8b77ee4f2716a1d74bd5257022217b9ea59e2a9b1625ac00c95e63a18b6209
+    home: http://www.moodle.org/
+    keywords:
+    - moodle
+    - learning
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: moodle
+    sources:
+    - https://github.com/ubc/moodle-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/moodle-0.4.2/moodle-0.4.2.tgz
+    version: 0.4.2
+  - apiVersion: v2
+    appVersion: 4.5.8
     created: "2026-12-23T20:30:15.875760163Z"
     dependencies:
     - alias: db
@@ -11209,4 +11241,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T20:30:16.250454791Z"
+generated: "2026-12-23T21:26:28.806766783Z"
