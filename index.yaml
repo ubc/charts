@@ -4421,6 +4421,19 @@ entries:
     urls:
     - https://github.com/ubc/charts/releases/download/ltic-access-request-0.0.1/ltic-access-request-0.0.1.tgz
     version: 0.0.1
+  ltic-common:
+  - apiVersion: v2
+    created: "2026-12-23T20:23:55.538075728Z"
+    description: Library chart of template helpers shared by LTIC charts
+    digest: db5f7e730912458e417651a11f3555d2e64f00bbd99342f33dc1bfa9d7965b6c
+    home: https://github.com/ubc/charts/tree/master/ltic-common
+    name: ltic-common
+    sources:
+    - https://github.com/ubc/charts/tree/master/ltic-common
+    type: library
+    urls:
+    - https://github.com/ubc/charts/releases/download/ltic-common-0.1.0/ltic-common-0.1.0.tgz
+    version: 0.1.0
   ltps-recon:
   - apiVersion: v1
     created: "2026-10-14T20:42:46.479363089Z"
@@ -11150,4 +11163,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T21:53:32.400131984Z"
+generated: "2026-12-23T20:23:55.539078274Z"
