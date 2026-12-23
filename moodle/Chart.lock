@@ -1,6 +1,9 @@
 dependencies:
 - name: mariadb
   repository: https://ubc.github.io/charts
-  version: 0.1.31
-digest: sha256:bafb84a9552e6e19870642b9b5b0f1177faec3b8032180f5ee79b1c2e7bc769a
-generated: "2026-12-07T22:40:59.412558-07:00"
+  version: 0.2.0
+- name: ltic-common
+  repository: https://ubc.github.io/charts
+  version: 0.1.0
+digest: sha256:ebc3b89e0ecd7e37847956f95bafb0f6db35aa706badb6ffd34668bdb070beae
+generated: "2026-12-23T13:25:20.525112-07:00"

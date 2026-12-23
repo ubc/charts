@@ -1,6 +1,6 @@
 dependencies:
 - name: mariadb
   repository: https://ubc.github.io/charts
-  version: 0.1.30
-digest: sha256:26d66887aa5e5caaf7f1e04626dde49a68c4631a1a3aa7769c84ef18f5274d30
-generated: "2026-10-01T20:28:16.35165455Z"
+  version: 0.2.0
+digest: sha256:1a8581bc8be9a8172c886f3d3fb4b3402250b1d4fda0b0b1c698778de540a701
+generated: "2026-12-21T12:20:30.008771-07:00"

@@ -1,0 +1,11 @@
+# ingress.allowFrom: network names from .Values.networks (devops/configuration
+# networks/networks.yaml) and plain CIDRs, rendered as whitelist-source-range.
+networks:
+  lticVpn: [128.189.126.160/27]
+  lticOffice: [137.82.124.0/25]
+ingress:
+  enabled: true
+  allowFrom:
+  - lticOffice
+  - lticVpn
+  - 10.0.0.0/8

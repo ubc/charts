@@ -1,0 +1,5 @@
+networks:
+  lticVpn: [128.189.126.160/27]
+ingress:
+  enabled: true
+  allowFrom: [typoVpn]

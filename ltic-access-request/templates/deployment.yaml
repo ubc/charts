@@ -60,16 +60,11 @@ spec:
               value: {{ .Values.db.auth.database }}
             - name: DB_USER
               value: {{ .Values.db.auth.username }}
-            {{- if .Values.existingSecret }}
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.existingSecret }}
-                  key: db_password
-            {{- else }}
-            - name: DB_PASSWORD
-              value: {{ (required "db.auth.password is required (or set existingSecret)" .Values.db.auth.password) }}
-            {{- end }}
+                  name: {{ include "ltic-access-request.fullname" . }}-db-password
+                  key: password
             - name: FLASK_ENV
               value: {{ .Values.app.flask.env }}
             {{- if .Values.existingSecret }}

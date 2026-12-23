@@ -354,6 +354,10 @@ ingress:
     kubernetes.io/tls-acme: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: *uploadMaxFileSize
 
+  ## Sources allowed in: CIDRs, or names from .Values.networks (devops/configuration
+  ## networks/networks.yaml), e.g. lticVpn. Empty means anyone.
+  allowFrom: []
+
   secrets:
   ## If you're providing your own certificates, please use this to add the certificates as secrets
   ## key and certificate should start with -----BEGIN CERTIFICATE----- or
