@@ -83,6 +83,12 @@ app:
     #  cpu: 100m
     #  memory: 128Mi
 
+## Image of the wait-for-db-service init container in the app pods.
+wait4x:
+  image:
+    repository: wait4x/wait4x
+    tag: 3.7.3
+
 worker:
   replicaCount: 1
   image:
