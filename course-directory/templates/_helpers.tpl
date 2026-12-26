@@ -51,6 +51,18 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+App image, used by both the Deployment and the migration Job. There is no
+default: GitLab Auto DevOps passes image.repository and image.tag on each
+deploy, so a hand-run upgrade with only the values file must fail here
+instead of deploying a placeholder.
+*/}}
+{{- define "ltic-access-request.image" -}}
+{{- $repository := required "image.repository is required (deploy with the GitLab production or staging job, or add --reuse-values)" .Values.image.repository -}}
+{{- $tag := required "image.tag is required (deploy with the GitLab production or staging job, or add --reuse-values)" .Values.image.tag -}}
+{{- printf "%s:%s" $repository (toString $tag) -}}
+{{- end }}
+
+{{/*
 Return the MariaDB Hostname
 */}}
 {{- define "helper.db.host" -}}
