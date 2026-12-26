@@ -2199,6 +2199,16 @@ entries:
   course-directory:
   - apiVersion: v2
     appVersion: 0.0.1
+    created: "2026-12-26T08:59:22.759607305Z"
+    description: Course Directory
+    digest: 73c0ebc1bb32f8bc79bc711e2978c159491c75216d698c4a67d0ddbdf06b6048
+    name: course-directory
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/course-directory-0.4.1/course-directory-0.4.1.tgz
+    version: 0.4.1
+  - apiVersion: v2
+    appVersion: 0.0.1
     created: "2026-09-26T02:55:12.284964955Z"
     description: Course Directory
     digest: c6a23de9025cf4e1230c188c323b85afabf0639397a9fc7c7e3608309d69ec80
@@ -11256,4 +11266,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-25T16:15:24.380722112Z"
+generated: "2026-12-26T08:59:22.760416914Z"
