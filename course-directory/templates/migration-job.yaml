@@ -12,6 +12,10 @@ The Job name is suffixed with .Release.Revision so each upgrade
 creates a distinct Job (Helm refuses to recreate an existing hook
 resource by default). hook-delete-policy reaps prior succeeded
 revisions on the next install/upgrade.
+
+activeDeadlineSeconds bounds the whole Job, so a hook that can never
+finish (an image that can't be pulled, a database that never answers)
+fails instead of retrying forever and leaving an orphaned Job behind.
 */}}
 apiVersion: batch/v1
 kind: Job
@@ -26,6 +30,9 @@ metadata:
     "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
 spec:
   backoffLimit: {{ .Values.migrations.backoffLimit | default 1 }}
+  {{- with .Values.migrations.activeDeadlineSeconds }}
+  activeDeadlineSeconds: {{ . }}
+  {{- end }}
   ttlSecondsAfterFinished: {{ .Values.migrations.ttlSecondsAfterFinished | default 300 }}
   template:
     metadata:
