@@ -14,6 +14,21 @@ entries:
   alchemy:
   - apiVersion: v1
     appVersion: 1.1.0
+    created: "2026-12-30T07:15:16.299958699Z"
+    description: Analytical Chemisty Learning Platform
+    digest: 48b1f6fa00ad51d4d2841f57d350611c85113dbb943b1e3f4f19147426ab2ae4
+    keywords:
+    - alchemy
+    - education
+    maintainers:
+    - email: andrew.gardener@ubc.ca
+      name: Andrew Gardener
+    name: alchemy
+    urls:
+    - https://github.com/ubc/charts/releases/download/alchemy-0.4.2/alchemy-0.4.2.tgz
+    version: 0.4.2
+  - apiVersion: v1
+    appVersion: 1.1.0
     created: "2026-12-25T16:15:24.379660237Z"
     description: Analytical Chemisty Learning Platform
     digest: 3ec6017f6aadb11fa7e6eed09ee4701218c7168d54511267bca1223b3cc8d914
@@ -11276,4 +11291,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-26T09:00:25.977319334Z"
+generated: "2026-12-30T07:15:16.300675876Z"
