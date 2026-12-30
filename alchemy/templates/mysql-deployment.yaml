@@ -61,7 +61,7 @@ spec:
       volumes:
       - name: mysql-persistent-storage
         persistentVolumeClaim:
-          claimName: {{ template "fullname" . }}-db-pvc
+          claimName: {{ .Values.db.persistence.existingClaim | default (printf "%s-db-pvc" (include "fullname" .)) }}
       {{- end }}
 
 ---
