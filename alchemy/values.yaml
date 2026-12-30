@@ -114,6 +114,11 @@ db:
     pullPolicy: IfNotPresent
   persistence:
     enabled: false
+    ## Use this claim for the database instead of <release>-db-pvc.
+    existingClaim: ""
+    ## Render the <release>-db-pvc claim. Turning this off makes Helm delete that
+    ## claim, and its disk too if the volume's reclaim policy is Delete.
+    createClaim: true
     #storageClass: fast
     #accessMode: ReadWriteOnce
     #size: 8Gi
