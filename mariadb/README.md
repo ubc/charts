@@ -40,6 +40,7 @@ The following table lists the configurable parameters of the MariaDB chart and t
 | `image.tag` | The image tag to use. | `"10.6"` |
 | `image.pullPolicy` | The image pull policy. | `IfNotPresent` |
 | `image.pullSecrets` | imagePullSecrets for the main MariaDB image. Overrides global `imagePullSecrets`. | `[]` |
+| `autoUpgrade` | Run `mariadb-upgrade` when a pod starts, so the system tables follow a new major version. Set it in the same change as `image.tag`, after a backup (no downgrade is possible), and leave it on. Changing it restarts the database pods. Needs mariadb-operator 26.10+. | `false` |
 | `auth.database` | Database to be created on startup. | `""` |
 | `auth.username` | User to be created on startup. | `""` |
 | `auth.maxUserConnections` | Maximum number of simultaneous connections allowed per user. | `50` |

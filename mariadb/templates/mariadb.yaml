@@ -16,6 +16,10 @@ spec:
     generate: true
   {{- end }}
   port: {{ .Values.primary.containerPorts.mysql }}
+  {{- if .Values.autoUpgrade }}
+  updateStrategy:
+    mariadbAutoUpgradeEnabled: true
+  {{- end }}
   storage:
     {{- if .Values.persistence.ephemeral }}
     ephemeral: true
