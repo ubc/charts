@@ -787,6 +787,34 @@ entries:
   compair:
   - apiVersion: v2
     appVersion: 1.3.7
+    created: "2027-01-02T06:57:37.290664894Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: Pairing peer answers for deeper learning through comparison
+    digest: 44af2ded7e99d164a4d39149f3055a2b6e1fd694637fa39b0eb459f0b9e3e4f3
+    home: http://ubc.github.io/compair/
+    keywords:
+    - compair
+    - acj
+    - peer learning
+    - education
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    - email: andrew.gardener@ubc.ca
+      name: Andrew Gardener
+    name: compair
+    sources:
+    - http://github.com/ubc/compair
+    urls:
+    - https://github.com/ubc/charts/releases/download/compair-0.11.1/compair-0.11.1.tgz
+    version: 0.11.1
+  - apiVersion: v2
+    appVersion: 1.3.7
     created: "2026-12-22T21:53:30.971735751Z"
     dependencies:
     - alias: db
@@ -2446,6 +2474,33 @@ entries:
     - https://ubc.github.io/charts/github-learning-ubc-0.1.0.tgz
     version: 0.1.0
   hotcrp:
+  - apiVersion: v2
+    appVersion: sha-b72192d
+    created: "2027-01-02T06:57:37.469428503Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: A Helm chart for Hotcrp
+    digest: ccba3810bb708c3e530a44d9cd6a4ed32edb1d7fd512d48aab3dc5ce711cd2b4
+    keywords:
+    - application
+    - http
+    - php
+    - web
+    - hotcrp
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: hotcrp
+    sources:
+    - https://github.com/ubc/charts/tree/master/hotcrp
+    type: application
+    urls:
+    - https://github.com/ubc/charts/releases/download/hotcrp-0.4.1/hotcrp-0.4.1.tgz
+    version: 0.4.1
   - apiVersion: v2
     appVersion: sha-b72192d
     created: "2026-12-22T21:53:31.190401999Z"
@@ -5172,6 +5227,33 @@ entries:
     - https://ubc.github.io/charts/mattermost-0.1.0.tgz
     version: 0.1.0
   mediawiki:
+  - apiVersion: v2
+    appVersion: 1.43.4
+    created: "2027-01-02T06:57:37.688344572Z"
+    dependencies:
+    - alias: db
+      condition: db.enabled
+      name: mariadb
+      repository: https://ubc.github.io/charts
+      version: '*'
+    description: Extremely powerful, scalable software and a feature-rich wiki implementation
+      that uses PHP to process and display data stored in a database.
+    digest: 3ccae1ce6828cb97b4139942a30acde623e052bc5438348c4ad7dd81efc2d5ee
+    home: http://www.mediawiki.org/
+    keywords:
+    - mediawiki
+    - wiki
+    - http
+    - php
+    maintainers:
+    - email: pan.luo@ubc.ca
+      name: Pan Luo
+    name: mediawiki
+    sources:
+    - https://github.com/ubc/mediawiki-docker
+    urls:
+    - https://github.com/ubc/charts/releases/download/mediawiki-0.11.1/mediawiki-0.11.1.tgz
+    version: 0.11.1
   - apiVersion: v2
     appVersion: 1.43.4
     created: "2026-12-22T21:53:31.854896222Z"
@@ -11301,4 +11383,4 @@ entries:
     urls:
     - https://ubc.github.io/charts/zoom-captions-0.1.0.tgz
     version: 0.1.0
-generated: "2027-01-02T06:52:44.263768834Z"
+generated: "2027-01-02T06:57:37.689761833Z"
