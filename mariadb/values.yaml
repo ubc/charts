@@ -15,6 +15,11 @@ image:
   pullPolicy: IfNotPresent
   pullSecrets: []
 
+# Run mariadb-upgrade when a pod starts (mariadb-operator 26.10+). Set it in the same change that moves image.tag to a
+# new major version: without it the system tables stay on the old version. There is no downgrade, so take a backup first.
+# Leave it on afterwards. Changing it restarts the database pods.
+autoUpgrade: false
+
 auth:
   # mariadb-operator generates the passwords into <fullname>-root, <fullname>-password and <fullname>-repl-password.
   database:
